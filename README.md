@@ -1,43 +1,42 @@
-# Otabek — Software Engineer Portfolio
+# otabekmamadaliev.com
 
-A fast, multilingual single-page portfolio positioning Otabek as a junior software engineer. It presents five deployed products, an interactive booking-engine module, technical capabilities, internship evidence, and a downloadable CV.
+My portfolio. The page is one day in a public square, seen from above: it opens at night with people streaming into a clinic, a restaurant, a hotel and a shop, walks through the software behind each of them in daylight, and ends at night with the crowd spelling hello.
 
-**Live:** [otabekmamadaliev.com](https://otabekmamadaliev.com) (also at [otabekmamadaliev.vercel.app](https://otabekmamadaliev.vercel.app))
+**Live:** [otabekmamadaliev.com](https://otabekmamadaliev.com)
 
-## Run locally
+## What is on it
+
+- **Cure Medical**, my thesis: a clinic system with booking, a reception desk, doctors' lists, a waiting-room screen and a manager's view.
+- **24 people, one free visit**: two real runs recorded on the Cure Medical server, replayed by the crowd. With a single database statement 1 is booked and 23 are refused; with the usual check-then-save, 12 are told they are booked.
+- **Oliwka, AURELIA, MiniStore, Northgate and Delete Anything**, each with the place it was built for.
+- Short answers to questions an interviewer might ask, my background, and how to reach me.
+
+Four languages: English, Polish, Russian and Uzbek.
+
+## Run it
 
 ```bash
 npm install
-npm run dev
+npm run dev       # http://localhost:5173
+npm run build     # production build in dist/
+npm run preview   # serve that build
+npm run lint
 ```
 
-Open the URL Vite prints (usually http://localhost:5173).
+## How it works
 
-To create a production build:
+| Part | Where |
+| --- | --- |
+| The crowd: up to 210 people on one canvas, in plain JavaScript | `src/crowd/` |
+| The recorded race | `src/data/race.js` |
+| One animation loop for scrolling, the crowd and the reveals | `src/motion/page.js` |
+| Text in four languages, loaded when needed | `src/copy/` |
+| Sections and hand-written CSS | `src/sections/`, `src/styles/` |
 
-```bash
-npm run build
-npm run preview   # serves the built site locally
-```
+Built with React and Vite. [Lenis](https://github.com/darkroomengineering/lenis) smooths the scrolling; there is no animation or component library. The typeface is Sofia Sans, which covers Latin and Cyrillic.
+
+The button next to the language switch stops all movement. The page then draws only when something changes.
 
 ## Deploy
 
-Hosted on **Vercel**, connected to this repo — **every push to `main` auto-deploys**. To reproduce from scratch:
-
-1. Push this repo to GitHub.
-2. [vercel.com](https://vercel.com/) → *Add New Project* → import the repo. Vercel auto-detects Vite (build `npm run build`, output `dist`). Click **Deploy**.
-
-### Custom domain (otabekmamadaliev.com)
-
-The domain is registered on **Cloudflare** and connected to Vercel:
-
-1. In Vercel: *Project → Settings → Domains* → add `otabekmamadaliev.com` (with "redirect apex to www").
-2. In Cloudflare DNS, add the two records Vercel shows — both **CNAME** (`@` and `www`) pointing to Vercel's target, each set to **DNS only** (grey cloud). Cloudflare's proxy can interfere with Vercel's automatic SSL and redirects, so DNS-only is the setup [Vercel recommends](https://vercel.com/docs/projects/domains) — leave proxying off unless you know you need it and have configured Cloudflare SSL to match.
-3. Vercel verifies and issues SSL automatically within a few minutes.
-
-## Tech
-
-- **React + Vite** — component architecture and optimized production build
-- **Custom JavaScript** — interactive availability engine and language controls
-- **Vercel Analytics** — lightweight production analytics
-- **Plain CSS** — custom responsive design system with reduced-motion support
+Hosted on Vercel. Every push to `main` goes live. The domain is registered at Cloudflare, with DNS-only records pointing to Vercel.

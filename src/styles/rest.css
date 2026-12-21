@@ -1,0 +1,63 @@
+.interview { padding-top: clamp(100px, 19vh, 210px); }
+.interview-in { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr); gap: 40px clamp(32px, 6vw, 110px); align-items: start; }
+.interview-head { position: sticky; top: 110px; }
+.interview-head .mega { font-size: clamp(3.7rem, 8vw, 8.6rem); }
+.interview-head .lead { max-width: 26rem; margin-top: 26px; color: var(--ink-2); }
+.ask { border-radius: 20px; background: rgba(255, 255, 255, 0.72); }
+.ask + .ask { margin-top: 10px; }
+.ask h3 { font: inherit; }
+.ask button { display: flex; justify-content: space-between; align-items: center; gap: 20px; width: 100%; min-height: 72px; padding: 18px 24px; border: 0; border-radius: 20px; background: none; text-align: left; font-size: 1.22rem; font-weight: 700; line-height: 1.28; transition: color 0.2s; }
+.ask button:hover { color: var(--blue); }
+.ask .plus { flex: none; }
+.ask .plus-up { transform-origin: 50% 50%; transition: transform 0.4s var(--ease); }
+.ask[data-open="yes"] .plus-up { transform: scaleY(0); }
+.answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s var(--ease); }
+.ask[data-open="yes"] .answer { grid-template-rows: 1fr; }
+.answer > div { overflow: hidden; }
+.answer p { max-width: 40rem; padding: 0 24px 24px; color: var(--ink-2); }
+
+.background { padding-block: clamp(100px, 19vh, 210px) clamp(50px, 10vh, 120px); }
+.entries { margin-top: clamp(30px, 6vh, 70px); }
+.entries li { display: grid; grid-template-columns: 10rem minmax(0, 1fr) minmax(0, 1.15fr); gap: 12px clamp(20px, 3.4vw, 60px); padding: 28px 0; border-top: 1.5px solid var(--rule); }
+.when { font: 800 1.72rem / 1.05 var(--display); color: var(--blue); }
+.entries h3 { font-size: 1.36rem; font-weight: 700; line-height: 1.25; }
+.where { margin-top: 5px; color: var(--ink-2); }
+.entry-text { color: var(--ink-2); }
+.entry-tags { margin-top: 9px; font-weight: 600; color: var(--ink); }
+.stack { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.4fr); gap: 30px clamp(28px, 5vw, 90px); margin-top: clamp(60px, 12vh, 130px); }
+.stack p { margin-top: 18px; color: var(--ink-2); }
+.stack dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(20px, 3vw, 48px); }
+.stack dl > div { padding: 14px 0 16px; border-top: 1.5px solid var(--rule); }
+.stack dt { font-weight: 700; }
+.stack dd { color: var(--ink-2); }
+
+/* The last screen holds everything: the greeting, the address and the links. */
+.contact { --focus: var(--lamp); padding-bottom: clamp(14px, 2.6vh, 34px); background: linear-gradient(var(--night), #0d183b 50%, #080f27); color: var(--paint); }
+.contact-in { position: relative; z-index: 2; display: grid; grid-template: "hello how" auto "title how" auto / minmax(0, 1.22fr) minmax(0, 1fr); gap: clamp(8px, 2.4vh, 40px) clamp(30px, 5vw, 90px); align-items: end; }
+.hello { grid-area: hello; height: clamp(220px, 43vh, 520px); }
+.contact-in .mega { grid-area: title; }
+.contact-how { grid-area: how; }
+.contact .mega { font-size: clamp(3.4rem, min(7.6vw, 15vh), 8.2rem); }
+.contact .lead { color: #d5dcf6; }
+.mail { display: block; width: max-content; max-width: 100%; margin-block: clamp(3px, 1vh, 11px) clamp(9px, 1.8vh, 17px); padding-block: 5px; font: 800 clamp(1.8rem, 3.1vw, 2.7rem) / 1.1 var(--display); color: var(--lamp); text-decoration: underline 2px; text-underline-offset: 0.16em; overflow-wrap: anywhere; }
+.mail:hover { color: #ffe0b3; }
+.contact .actions { gap: 12px; }
+.foot { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 30px; margin-top: clamp(22px, 4.4vh, 80px); padding-top: clamp(8px, 1.6vh, 20px); border-top: 1.5px solid rgba(174, 187, 224, 0.22); font-size: 1rem; color: var(--mist); }
+.foot ul { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.foot li a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; color: var(--paint); text-decoration: none; }
+.foot li a svg { transition: transform 0.35s var(--ease); }
+.foot li a:hover, .foot p a:hover { color: var(--lamp); }
+
+@media (max-width: 900px) {
+  .interview-in, .stack { grid-template-columns: minmax(0, 1fr); }
+  .contact-in { grid-template: "hello" auto "title" auto "how" auto / minmax(0, 1fr); row-gap: 24px; }
+  .interview, .background { padding-top: 104px; }
+  .interview-head { position: static; }
+  .entries li { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 24px 0; }
+  .hello { height: clamp(150px, 46vw, 330px); }
+}
+@media (max-width: 560px) {
+  .stack dl { grid-template-columns: minmax(0, 1fr); }
+  .ask button { padding: 16px 18px; font-size: 1.14rem; }
+  .answer p { padding: 0 18px 20px; }
+}

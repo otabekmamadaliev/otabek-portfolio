@@ -1,0 +1,48 @@
+@property --mark { syntax: "<color>"; inherits: true; initial-value: #c98a35; }
+
+/* 24 people and one free visit. The story on the left, the ground they run over on the right. */
+.race {
+  --mark: #c98a35;
+  display: grid;
+  grid-template: "story stage" auto "end stage" 1fr / minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(18px, 3vh, 30px) clamp(32px, 5vw, 88px);
+  padding-top: clamp(80px, 15vh, 160px);
+  scroll-margin-top: 0;
+  transition: --mark 0.6s;
+}
+.race[data-result="booked"] { --mark: #128a63; }
+.race[data-result="clash"] { --mark: #d8432f; }
+
+.race-story { grid-area: story; }
+.race-story > p { margin-top: clamp(12px, 2.2vh, 22px); color: var(--ink-2); }
+.race-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; max-width: 30rem; margin-top: clamp(16px, 2.8vh, 28px); padding: 4px; border-radius: 15px; background: rgba(17, 26, 53, 0.09); }
+.race-way { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 6px 10px; border: 0; border-radius: 11px; background: none; font-weight: 700; line-height: 1.1; color: var(--ink-2); transition: background-color 0.3s, color 0.3s; }
+.race-way:hover { color: var(--ink); background: rgba(17, 26, 53, 0.07); }
+.race-way[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.race-way span, .race-way svg { display: block; }
+
+.race-stage { grid-area: stage; position: relative; display: flex; min-height: clamp(400px, 68vh, 620px); border-radius: clamp(18px, 2.2vw, 34px); background: radial-gradient(circle at 50% 54%, color-mix(in srgb, var(--mark) 24%, #fff) 0, rgba(255, 255, 255, 0.74) 46%); }
+.race-slot { position: absolute; inset: 8% 0 0; }
+.race-sign { position: absolute; top: clamp(16px, 2.6vh, 26px); left: clamp(18px, 2vw, 30px); font-size: 1rem; line-height: 1.25; color: var(--ink-2); }
+.race-sign b { display: block; font: 800 1.7rem / 1 var(--display); color: var(--ink); }
+
+.race-end { grid-area: end; align-self: start; }
+.race-count { display: flex; align-items: flex-end; gap: 14px; max-width: 30rem; }
+.race-count span { font-size: 0.94rem; line-height: 1.1; white-space: nowrap; color: var(--ink-2); }
+.race-count b { display: block; margin-bottom: 4px; font: 900 2.7rem / 0.8 var(--display); font-variant-numeric: tabular-nums; color: var(--ink); }
+.race-count [data-kind="booked"] b { color: var(--mark); }
+.race-count [data-kind="refused"] { text-align: right; }
+.race-count i { display: flex; flex: 1; gap: 3px; padding-bottom: 3px; }
+.race-count s { flex: 1; height: 22px; border-radius: 3px; background: rgba(17, 26, 53, 0.1); transition: background-color 0.3s; }
+.race-count s[data-on="booked"] { background: var(--mark); }
+.race-count s[data-on="refused"] { background: #8995b8; }
+.race-text { min-height: 8.4rem; margin-top: 16px; }
+.race-result { font-size: 1.14rem; font-weight: 700; line-height: 1.4; }
+.race-why { margin-top: 8px; color: var(--ink-2); }
+.race-source { margin-top: 12px; font-size: 0.92rem; line-height: 1.4; color: var(--ink-2); }
+
+@media (max-width: 900px) {
+  .race { grid-template: "story" auto "stage" auto "end" auto / minmax(0, 1fr); padding-top: 72px; }
+  .race-stage { min-height: 380px; }
+  .race-text { min-height: 11.4rem; }
+}
