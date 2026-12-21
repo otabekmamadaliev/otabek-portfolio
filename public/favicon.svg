@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Otabek Mamadaliev">
-  <!-- Control Room mark: an instrument bezel carrying a live sodium lamp.
-       The ring doubles as the O of Otabek; the lamp is the same amber this
-       site uses for every running service. Two shapes, one accent, high
-       contrast - so it still reads at 16x16 in a browser tab. -->
-  <rect width="100" height="100" rx="24" fill="#101619"/>
-  <circle cx="50" cy="50" r="25" fill="none" stroke="#e4dfd4" stroke-width="11"/>
-  <circle cx="68" cy="32" r="13" fill="#e8a33d"/>
+  <!-- One person in the lit appointment, seen from above: the end of the race in the Cure Medical section. -->
+  <rect width="100" height="100" rx="24" fill="#0b1431"/>
+  <rect x="15" y="15" width="70" height="70" rx="18" fill="#ffc982"/>
+  <g transform="rotate(-38 50 50)">
+    <rect x="23" y="39" width="54" height="25" rx="12.5" fill="#2a4bd0"/>
+    <circle cx="50" cy="48" r="14" fill="#0b1431"/>
+  </g>
 </svg>

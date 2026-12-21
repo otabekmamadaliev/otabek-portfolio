@@ -1,0 +1,27 @@
+.work { padding-top: clamp(40px, 9vh, 110px); }
+.job { --over: clamp(40px, 6.4vw, 110px); display: grid; grid-template: "ground text" auto "ground shot" 1fr / minmax(0, 1.2fr) minmax(0, 1fr); column-gap: clamp(28px, 4vw, 70px); margin-top: clamp(56px, 11vh, 140px); }
+.job:nth-of-type(even) { grid-template: "text ground" auto "shot ground" 1fr / minmax(0, 1fr) minmax(0, 1.2fr); }
+.job-ground { grid-area: ground; min-height: clamp(440px, 72vh, 640px); border-radius: 34px; background: var(--floor); }
+.job[data-id="oliwka"] { --floor: #dde2c8; }
+.job[data-id="aurelia"] { --floor: #ead9bd; }
+.job[data-id="ministore"] { --floor: #d3e6d2; }
+.job[data-id="northgate"] { --floor: #d0e0f7; }
+.job[data-id="delete"] { --floor: #d5dae3; }
+.job-text { grid-area: text; }
+.job-text > * + * { margin-top: 12px; }
+.job-name { font: 900 clamp(3rem, min(5.6vw, 12vh), 6rem) / 0.84 var(--display); letter-spacing: -0.015em; }
+.job-kind { font-size: 1.24rem; font-weight: 700; }
+.job-text > p:not(.job-kind) { color: var(--ink-2); }
+.job-text > .job-hard { padding: 13px 17px; border-radius: 14px; background: color-mix(in srgb, var(--floor) 62%, #fff); color: var(--ink); }
+.tags { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 1rem; font-weight: 600; color: var(--ink-2); }
+.job-ask { font-weight: 700; }
+.job-shot { grid-area: shot; align-self: end; justify-self: end; width: min(calc(100% + var(--over)), 102vh); margin-top: 24px; margin-left: calc(-1 * var(--over)); }
+.job:nth-of-type(even) .job-shot { justify-self: start; margin-inline: 0 calc(-1 * var(--over)); }
+.job-shot .shot { transition: transform 0.6s var(--ease); }
+.job-shot:hover .shot { transform: translateY(-6px) scale(1.015); }
+
+@media (max-width: 900px) {
+  .job, .job:nth-of-type(even) { grid-template: "text" auto "ground" auto "shot" auto / minmax(0, 1fr); margin-top: 84px; }
+  .job-ground { min-height: 0; height: clamp(290px, 76vw, 480px); margin-top: 24px; border-radius: 24px; }
+  .job-shot, .job:nth-of-type(even) .job-shot { justify-self: end; width: 88%; margin: -34px 0 0 auto; }
+}

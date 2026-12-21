@@ -1,89 +1,65 @@
 # otabek-portfolio
 
-Otabek Mamadaliev's freelance portfolio. Live at **https://otabekmamadaliev.com**
-(Vercel project `otabekmamadaliev`; pushes to `main` auto-deploy).
+Otabek Mamadaliev's portfolio, for recruiters and technical interviewers.
+Live at **https://otabekmamadaliev.com** (Vercel project `otabekmamadaliev`; pushes to `main` deploy).
 
-## Stack — do not assume otherwise
+## Rules
 
-React 19 + Vite 8, **plain JavaScript (`.jsx`, not TypeScript)**, **hand-written CSS
-with custom properties** in one file, `src/index.css`.
-
-**No Tailwind. No CSS-in-JS. No component library. No animation library.**
-`framer-motion` was removed deliberately (117 kB -> 78 kB gzip); motion is two CSS
-primitives, `.rise` (load, staggered inline) and `.reveal` (IntersectionObserver).
-Do not reintroduce a dependency to solve something CSS already does here.
-
-Dependencies are only: `react`, `react-dom`, `@emailjs/browser`, `@vercel/analytics`.
-
-## Layout
-
-```
-src/index.css              entire design system, ~950 lines, token block at top
-src/components/Rail.jsx    fixed left rail + mobile topbar (both, one component)
-src/components/Engine.jsx  the hero's working availability engine - see below
-src/components/SectionHead.jsx  the "bezel" section header
-src/i18n/translations.js   ALL copy, 4 languages, joined to components by index
-src/i18n/lang.jsx          LanguageProvider / useLang
-```
-
-## Rules that will bite you
-
-- **Four languages: `en`, `uz`, `pl`, `ru`.** Any copy change must land in all four
-  or the site breaks in the others. Components hold structure (tags, hrefs, rates);
-  `translations.js` holds only text, matched **by array index**.
 - **Branch + PR into `main`. Never commit directly to main.**
-- **`C:\Users\ASUS` is itself a git repo with an unborn `main`.** Running git from
-  the wrong cwd silently operates on the home directory. Always
-  `cd /c/Users/ASUS/Desktop/otabek-portfolio` first.
-- Ad blockers hide elements whose class contains `social` — the profile icons use
-  `.profile-row` / `.profile-link` for this reason. Do not rename them back.
-- EmailJS IDs in `Contact.jsx` are client-public by design; leaving them inline is a
-  decision, not an oversight.
+- **`C:\Users\ASUS` is itself a git repo with an unborn `main`.** Always
+  `cd /c/Users/ASUS/Desktop/otabek-portfolio` before running git.
+- **Four languages: `en`, `pl`, `ru`, `uz`.** The files in `src/copy/` have the same shape, key
+  for key. A text change lands in all four.
+- Every number and claim on the page is checked against the project it describes. Do not add one
+  that is not.
+- Oliwka has no public link on purpose: orders placed there land in a working system. The
+  repositories of Cure Medical and Oliwka are private, so they get no code link.
 
-## The hero engine
+## Stack
 
-`Engine.jsx` is the availability core from the AURELIA project, rebuilt small and
-running live on the page. It is the site's whole argument ("most portfolios show
-screenshots; mine run"), so treat it as load-bearing, not decoration.
+React 19, Vite 8, plain JavaScript, hand-written CSS. Dependencies: `lenis`, two
+`@fontsource-variable` typefaces, `@vercel/analytics`. No Tailwind, no component library, no
+animation library.
 
-`RESERVED` is a **fixed** list of `[room, dayOffset]` pairs. Do not randomise it —
-a grid that reshuffles every reload reads as decoration rather than data.
+## The idea
 
-## Verifying changes
+The page is one day in a public square, seen from above: night (hero), dawn, day (the work), dusk,
+night (contact). A crowd on one canvas walks over lettering painted on the ground and fills each
+project's place: clinic, restaurant, hotel, shop, help desk, exit.
 
-`npm run build` must pass. `npx oxlint src` — one pre-existing fast-refresh warning
-in `lang.jsx` is expected; anything else is yours.
+The first screen has to explain itself to someone who knows nothing yet: four lit places anyone
+recognises (`src/crowd/rooms.js`), each a link to its project. Nothing there may need context.
 
-Two traps when checking visually:
+The race for one appointment sits in the Cure Medical section, under the schedule, and says who,
+where and why before it runs. It is recorded data (`src/data/race.js`), slowed down 26 times. Do not
+invent runs and do not randomise the result.
 
-1. **The Browser preview pane does not paint reliably here** and freezes
-   `requestAnimationFrame`, so CSS/JS animations never advance and screenshots come
-   back blank or mid-transition. It also emulates `prefers-reduced-motion: reduce`.
-   Verify in real Chrome instead.
-2. **Neither browser can emulate a phone viewport** — the pane ignores the request,
-   and the Chrome window will not resize below screen width. To test mobile, inject
-   a same-origin iframe and measure inside it; it gets its own layout viewport, so
-   media queries evaluate correctly:
+## Layers
 
-   ```js
-   const f = document.createElement('iframe')
-   f.src = '/'; f.style.cssText = 'width:390px;height:800px'
-   document.body.appendChild(f)
-   // then read f.contentDocument / f.contentWindow
-   ```
+The canvas is `position: absolute; z-index: 1` and follows the viewport by transform.
 
-   This is how the mobile overflow bug was found; a desktop check would have missed it.
+- Under it: lettering on the ground (`.mega`, the hero `h1`) and the floors (`[data-place]`).
+- Above it, `z-index: 2`: everything meant for reading (`[data-rise]`, `[data-keep-clear]`).
+- The pinned tour is 3, the header 20.
 
-## Design intent
+A section must not create a stacking context, or its lettering rises above the people.
 
-Direction is "Control Room": the page is the console of someone who runs live
-software, so structural devices report real values instead of decorating. Section
-headers carry a **true datum** on the right. The rail reports the three deployed
-services and live Warsaw time.
+## Markup the crowd reads
 
-Dark only — **light mode was tried and rejected three times**, do not propose it again.
+`[data-square]` open ground (the hero, the race), `[data-slot]` the appointment, `[data-keep-clear]` blocks people walk
+around, `[data-place="lobby|bistro|inn|store"]` the lit rooms of the hero,
+`[data-place="street|clinic|restaurant|hotel|shop|support|exit|hello"]` floors,
+`[data-light="dawn|dusk"]` where the light changes.
 
-Palette is a petrol ink ground (deliberately not near-black) plus a semantic signal
-triad: `--sodium` live, `--oxide` blocked, `--verdigris` clear. Type is Bricolage
-Grotesque / Public Sans / Martian Mono — chosen specifically to avoid the
-Space Grotesk + Inter + JetBrains Mono trio that reads as AI-generated.
+## Motion
+
+- One `requestAnimationFrame` loop, in `src/motion/page.js`. Add work with `onFrame`, not a new loop.
+- Scroll motion is a function of the scroll position, so scrolling up undoes it.
+- Movement is on by default, whatever the system setting says: Otabek's Windows reports reduced
+  motion. The header button turns it off, and the page then draws only on request (`paintOnce`).
+
+## Checking a change
+
+`npm run build` and `npx oxlint src` (four fast-refresh warnings in `copy.jsx` are expected). Look
+at the page in Chrome at 1568x700 (his laptop), 1920x1080 and 390x844, in all four languages, and
+once with the movement off. `window.crowd.status()` in development tells how many people are placed.

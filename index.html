@@ -2,86 +2,64 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!-- iOS ignores SVG icons, so the home-screen tile needs a PNG. Square
-         corners on purpose: iOS applies its own rounded mask. -->
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Otabek Mamadaliev, full-stack developer</title>
     <meta
       name="description"
-      content="Otabek Mamadaliev — Junior Software Engineer based in Poland. Five deployed products across React, TypeScript, APIs, payments, AI, testing, and Cloudflare."
+      content="I build software for busy places: a clinic, a restaurant, a hotel, a shop. Full-stack developer in Kielce, Poland, open to developer roles. See Cure Medical, live."
     />
-    <!-- The bare domain is canonical; www 308-redirects to it. -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- iOS ignores SVG icons and applies its own rounded mask, so this one has square corners. -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- The bare domain is canonical; www redirects to it. -->
     <link rel="canonical" href="https://otabekmamadaliev.com/" />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Otabek Mamadaliev" />
-    <meta name="theme-color" content="#101619" />
+    <meta name="theme-color" content="#0b1431" />
 
-    <!-- Open Graph: gives the link a preview card on LinkedIn, WhatsApp, Upwork, etc. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Otabek Mamadaliev" />
     <meta property="og:url" content="https://otabekmamadaliev.com/" />
-    <meta property="og:title" content="Otabek Mamadaliev — Junior Software Engineer" />
-    <meta
-      property="og:description"
-      content="Final-year Software Engineering student with five deployed products across frontend, APIs, data, payments, AI, testing, and deployment."
-    />
-    <meta property="og:image" content="https://otabekmamadaliev.com/og.png" />
+    <meta property="og:title" content="Otabek Mamadaliev, full-stack developer" />
+    <meta property="og:description" content="I build software for busy places. 24 people want the same appointment: watch what happens." />
+    <meta property="og:image" content="https://otabekmamadaliev.com/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Otabek Mamadaliev, Junior Software Engineer — five deployed products."
-    />
+    <meta property="og:image:alt" content="I build software for busy places. A square at night seen from above, with people walking into a lit clinic, restaurant, hotel and shop." />
     <meta property="og:locale" content="en_US" />
-
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Otabek Mamadaliev — Junior Software Engineer" />
-    <meta
-      name="twitter:description"
-      content="Final-year Software Engineering student with five deployed products."
-    />
-    <meta name="twitter:image" content="https://otabekmamadaliev.com/og.png" />
+    <meta name="twitter:title" content="Otabek Mamadaliev, full-stack developer" />
+    <meta name="twitter:description" content="I build software for busy places. 24 people want the same appointment: watch what happens." />
+    <meta name="twitter:image" content="https://otabekmamadaliev.com/og.jpg" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Martian+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <title>Otabek Mamadaliev — Junior Software Engineer</title>
+    <!-- The night of the first screen is there before the styles arrive. -->
+    <style>html { background: #0b1431; }</style>
 
-    <!-- Structured data: tells Google this site is a person, and links the
-         profiles together so a search for the name resolves to one identity. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Otabek Mamadaliev",
-        "jobTitle": "Junior Software Engineer",
+        "jobTitle": "Full-stack developer",
         "url": "https://otabekmamadaliev.com/",
-        "image": "https://otabekmamadaliev.com/og.png",
+        "image": "https://otabekmamadaliev.com/og.jpg",
         "email": "mailto:contact@otabekmamadaliev.com",
-        "sameAs": [
-          "https://github.com/otabekmamadaliev",
-          "https://www.linkedin.com/in/otabekmamadaliev/"
-        ],
-        "knowsAbout": [
-          "Software engineering",
-          "React",
-          "TypeScript",
-          "Django",
-          "PostgreSQL",
-          "Automated testing",
-          "JavaScript",
-          "API integration",
-          "Responsive design"
-        ]
+        "address": { "@type": "PostalAddress", "addressLocality": "Kielce", "addressCountry": "PL" },
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "Kielce University of Technology" },
+        "knowsLanguage": ["uz", "en", "pl", "ru"],
+        "knowsAbout": ["React", "Node.js", "Cloudflare Workers", "TypeScript", "Django", "PostgreSQL", "SQLite", "Automated testing"],
+        "sameAs": ["https://github.com/otabekmamadaliev", "https://www.linkedin.com/in/otabekmamadaliev/"]
       }
     </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <div style="max-width: 36rem; margin: 12vh auto; padding: 0 20px; font: 1.1rem/1.6 sans-serif; color: #f6f1e7">
+        <h1>Otabek Mamadaliev, full-stack developer</h1>
+        <p>This page needs JavaScript. You can still read my <a style="color: #ffc982" href="/Otabek_Mamadaliev_CV.pdf">CV</a>, see <a style="color: #ffc982" href="https://github.com/otabekmamadaliev">my code</a> or write to <a style="color: #ffc982" href="mailto:contact@otabekmamadaliev.com">contact@otabekmamadaliev.com</a>.</p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
